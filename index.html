@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reaction Time Test / Reflex</title>
+  <title>Reaction Time Test</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -120,16 +120,19 @@
       border: 1px solid var(--border-subtle);
     }
 
-    .history-scroll {
+    .history-scroll,
+    .range-scroll {
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
 
-    .history-scroll::-webkit-scrollbar {
+    .history-scroll::-webkit-scrollbar,
+    .range-scroll::-webkit-scrollbar {
       display: none;
     }
 
-    .history-item-active {
+    .history-item-active,
+    .range-btn-active {
       border-color: var(--curve-stroke);
     }
   </style>
@@ -166,7 +169,7 @@
         <span id="stat-count" class="font-mono-geist font-semibold">0</span>
       </div>
       <button id="reset-btn" type="button" class="surface-subtle px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
-        Reset Session
+        Reset
       </button>
     </div>
   </header>
@@ -243,9 +246,12 @@
 
       <div id="view-result" class="hidden flex-col items-center max-w-lg w-full space-y-5">
         <div class="flex flex-col items-center space-y-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-center gap-2">
             <span id="result-badge" class="category-badge px-4 py-1 rounded-full text-xs font-semibold tracking-wider uppercase">
               Average
+            </span>
+            <span id="result-kind-pill" class="surface-subtle px-3 py-1 rounded-full font-mono-geist text-xs font-medium" style="color: var(--text-secondary)">
+              Animal
             </span>
             <span id="result-jitter-pill" class="surface-subtle px-3 py-1 rounded-full font-mono-geist text-xs font-medium" style="color: var(--text-secondary)">
               Jitter: 0 ms
@@ -264,10 +270,10 @@
             🐺
           </div>
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">Matched Animal</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="result-match-label" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">Matched Entry</span>
               <span class="text-xs" style="color: var(--text-secondary)">•</span>
-              <span id="result-animal-name" class="text-sm font-bold">Wolf</span>
+              <span id="result-animal-name" class="text-sm font-bold">Grey Wolf</span>
             </div>
             <p id="result-meaning" class="text-sm leading-snug" style="color: var(--text-secondary)">
               Aligned with standard human visual reaction latency.
@@ -280,6 +286,42 @@
           <kbd class="surface-subtle px-2.5 py-1 rounded-lg font-mono-geist text-xs font-semibold">SPACE</kbd>
           <span>for next attempt</span>
         </div>
+      </div>
+
+      <div id="view-range" class="hidden flex-col items-stretch w-full h-full max-h-[440px] text-left space-y-4">
+        <div class="pr-14 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="range-badge" class="category-badge px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase">
+              Average
+            </span>
+            <span id="range-ms-pill" class="surface-subtle px-3 py-1 rounded-full font-mono-geist text-xs font-medium" style="color: var(--text-secondary)">
+              200–269 ms
+            </span>
+            <span id="range-count-pill" class="surface-subtle px-3 py-1 rounded-full font-mono-geist text-xs font-medium" style="color: var(--text-secondary)">
+              0 entries
+            </span>
+          </div>
+          <h2 id="range-title" class="text-2xl sm:text-3xl font-bold tracking-tight">Average</h2>
+          <p id="range-regime" class="text-xs font-mono-geist" style="color: var(--text-secondary)">
+            Subsonic Prop, Rail &amp; Highway Regime (60–300 km/h)
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-3.5 sm:p-4 surface-subtle space-y-2">
+          <p id="range-summary" class="text-xs sm:text-sm leading-relaxed">
+            Central peak of human visual reaction latency.
+          </p>
+          <p id="range-physics" class="text-xs leading-relaxed" style="color: var(--text-secondary)">
+            Real-world physical benchmark note.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs" style="color: var(--text-secondary)">
+          <span class="font-semibold uppercase tracking-wider">Possible Animals &amp; Speed Phenomena</span>
+          <span id="range-filter-note" class="font-mono-geist">Click stage to start test</span>
+        </div>
+
+        <div id="range-items-list" class="range-scroll flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-0.5"></div>
       </div>
 
     </div>
@@ -304,7 +346,7 @@
             </g>
             <g id="dist-current-marker" class="hidden">
               <line id="dist-current-line" x1="0" y1="26" x2="0" y2="148" stroke="var(--marker-current)" stroke-width="2"></line>
-              <circle id="dist-current-dot" cx="0" cy="0" r="5" fill="var(--curve-stroke)" stroke="var(--marker-current)" stroke-width="2"></circle>
+              <circle id="dist-current-dot" cx="0" cy="0" r="5" fill="var(--curve-stroke)" stroke-width="2"></circle>
               <rect id="dist-current-pill" x="0" y="12" width="54" height="16" rx="8" fill="var(--marker-current)"></rect>
               <text id="dist-current-label" x="0" y="23" text-anchor="middle" fill="var(--bg-card)" font-size="9.5" font-weight="700" font-family="Geist Mono, monospace">235ms</text>
             </g>
@@ -312,26 +354,26 @@
         </div>
 
         <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-mono-geist" style="color: var(--text-secondary)">
-          <div class="rounded-lg py-1 px-1 surface-subtle">
+          <button id="range-btn-cheater" data-tier="cheater" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-rose-500">Hyper</div>
             <div>&lt;120</div>
-          </div>
-          <div class="rounded-lg py-1 px-1 surface-subtle">
+          </button>
+          <button id="range-btn-above-average" data-tier="above-average" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-emerald-500">Above Avg</div>
             <div>120-199</div>
-          </div>
-          <div class="rounded-lg py-1 px-1 surface-subtle">
+          </button>
+          <button id="range-btn-average" data-tier="average" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold" style="color: var(--text-primary)">Average</div>
             <div>200-269</div>
-          </div>
-          <div class="rounded-lg py-1 px-1 surface-subtle">
+          </button>
+          <button id="range-btn-below-average" data-tier="below-average" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-amber-500">Below Avg</div>
             <div>270-379</div>
-          </div>
-          <div class="rounded-lg py-1 px-1 surface-subtle">
+          </button>
+          <button id="range-btn-snail" data-tier="snail" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-purple-500">Slug</div>
             <div>≥380</div>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -360,17 +402,23 @@
         {
           id: 'cheater',
           label: 'Cheater',
+          shortLabel: 'Hyper',
           rangeLabel: '<120 ms',
-          regime: 'Hypersonic & Supersonic Regime (> Mach 1)',
+          regime: 'Hypersonic, Orbital & Supersonic Regime (> Mach 1)',
           meaning: 'Sub-120ms exceeds normal human visual-motor conduction limits. Likely a pre-fire prediction.',
-          summary: 'Human optic-to-motor neural pathways normally require at least 120–150 ms to register a visual stimulus and fire a finger muscle. Scores below 120 ms correspond to anticipatory clicks or physics-defying supersonic and hypersonic phenomena.',
+          summary: 'Visual stimulus processing plus motor cortex signaling typically takes at least ~120–150 ms in humans. Clicks under 120 ms usually reflect anticipation or rhythmic guessing, corresponding here to hypersonic aircraft, orbital craft, sonic shockwaves, and ultra-fast strikes.',
+          physics: 'Speed of sound at 20 °C sea level is ~343 m/s (Mach 1 = 1,235 km/h); low-Earth orbital speed is ~7.66 km/s (~27,576 km/h).',
           animals: [
             { name: 'Parker Solar Probe (192 km/s)', emoji: '🛰️', kind: 'Phenomenon' },
+            { name: 'New Horizons Escape (16.26 km/s)', emoji: '🛸', kind: 'Phenomenon' },
             { name: 'Apollo 10 Re-entry (Mach 36)', emoji: '🚀', kind: 'Phenomenon' },
+            { name: 'Space Shuttle Entry (Mach 25)', emoji: '🚀', kind: 'Phenomenon' },
             { name: 'Meteoroid Entry (42 km/s)', emoji: '☄️', kind: 'Phenomenon' },
             { name: 'ISS Orbital Velocity (7.66 km/s)', emoji: '🛸', kind: 'Phenomenon' },
+            { name: 'Falcon 9 First-Stage Sep (Mach 6+)', emoji: '🚀', kind: 'Phenomenon' },
             { name: 'HTV-2 Hypersonic Glider (Mach 20)', emoji: '🚀', kind: 'Phenomenon' },
             { name: 'X-43A Scramjet (Mach 9.6)', emoji: '✈️', kind: 'Phenomenon' },
+            { name: 'X-51A Waverider (Mach 5.1)', emoji: '✈️', kind: 'Phenomenon' },
             { name: 'North American X-15 (Mach 6.7)', emoji: '✈️', kind: 'Phenomenon' },
             { name: 'SR-71 Blackbird (Mach 3.3)', emoji: '🛩️', kind: 'Phenomenon' },
             { name: 'MiG-25 Foxbat (Mach 2.83)', emoji: '✈️', kind: 'Phenomenon' },
@@ -379,30 +427,31 @@
             { name: 'Concorde Cruise (Mach 2.04)', emoji: '🛫', kind: 'Phenomenon' },
             { name: 'Tupolev Tu-144 (Mach 2.15)', emoji: '🛫', kind: 'Phenomenon' },
             { name: 'Bell X-1 First Supersonic (Mach 1.06)', emoji: '✈️', kind: 'Phenomenon' },
+            { name: 'F-15 Eagle High-Altitude Dash (Mach 2.5)', emoji: '🛩️', kind: 'Phenomenon' },
             { name: 'ThrustSSC Land Speed (Mach 1.02)', emoji: '🏎️', kind: 'Phenomenon' },
             { name: 'Sonic Boom Shockwave (343 m/s)', emoji: '💥', kind: 'Phenomenon' },
             { name: 'Rifle Muzzle Velocity (900 m/s)', emoji: '🎯', kind: 'Phenomenon' },
             { name: 'Crack of a Bullwhip (> Mach 1)', emoji: '〰️', kind: 'Phenomenon' },
             { name: 'Myelinated Nerve Impulse (120 m/s)', emoji: '⚡', kind: 'Phenomenon' },
             { name: 'Mechanical Shutter (1/8000 s)', emoji: '📷', kind: 'Phenomenon' },
-            { name: 'Pistol Shrimp Cavitation Collapse', emoji: '🦐', kind: 'Phenomenon' },
+            { name: 'Pistol Shrimp Cavitation Bubble', emoji: '🦐', kind: 'Phenomenon' },
             { name: 'Peregrine Falcon Stoop (389 km/h)', emoji: '🦅', kind: 'Animal' },
             { name: 'Mantis Shrimp Strike (23 m/s)', emoji: '🦐', kind: 'Animal' },
             { name: 'Trap-jaw Ant Mandible Snap', emoji: '🐜', kind: 'Animal' },
             { name: 'Star-nosed Mole Touch Reflex', emoji: '🐾', kind: 'Animal' },
-            { name: 'Cheetah Sprint', emoji: '🐆', kind: 'Animal' },
+            { name: 'Cheetah Sprint (112 km/h)', emoji: '🐆', kind: 'Animal' },
             { name: 'Dragonfly Aerial Intercept', emoji: '🦟', kind: 'Animal' },
             { name: 'Housefly Evasion Reflex', emoji: '🪰', kind: 'Animal' },
             { name: 'Condylura Mole', emoji: '🦡', kind: 'Animal' },
             { name: 'Archerfish Water Jet', emoji: '🐟', kind: 'Animal' },
-            { name: 'Hummingbird Wingbeat', emoji: '🐦', kind: 'Animal' },
-            { name: 'Sailfish Burst', emoji: '🐠', kind: 'Animal' },
-            { name: 'Black Marlin', emoji: '🐟', kind: 'Animal' },
+            { name: 'Ruby-throated Hummingbird', emoji: '🐦', kind: 'Animal' },
+            { name: 'Atlantic Sailfish (109 km/h)', emoji: '🐠', kind: 'Animal' },
+            { name: 'Indo-Pacific Black Marlin', emoji: '🐟', kind: 'Animal' },
             { name: 'Golden Eagle Dive', emoji: '🦅', kind: 'Animal' },
             { name: 'Gyrfalcon', emoji: '🦅', kind: 'Animal' },
-            { name: 'Tiger Beetle', emoji: '🪲', kind: 'Animal' },
+            { name: 'Australian Tiger Beetle', emoji: '🪲', kind: 'Animal' },
             { name: 'Horsefly', emoji: '🪰', kind: 'Animal' },
-            { name: 'Pronghorn Antelope', emoji: '🦌', kind: 'Animal' },
+            { name: 'Pronghorn Antelope (88 km/h)', emoji: '🦌', kind: 'Animal' },
             { name: 'Springbok', emoji: '🦌', kind: 'Animal' },
             { name: 'Common Kestrel', emoji: '🦅', kind: 'Animal' },
             { name: 'Common Swift', emoji: '🕊️', kind: 'Animal' },
@@ -427,10 +476,12 @@
         {
           id: 'above-average',
           label: 'Above Average',
+          shortLabel: 'Above Avg',
           rangeLabel: '120–199 ms',
-          regime: 'High-Subsonic & Motorsport Regime (Mach 0.3–0.9)',
+          regime: 'High-Subsonic Jet, Maglev & Motorsport Regime (Mach 0.3–0.94)',
           meaning: 'Sharp fast-twitch visual response well ahead of the general population.',
-          summary: 'Typical of competitive esports players, fighter pilots, and sprinters reacting to a starting gun. This tier spans high-subsonic jetliners, magnetic levitation trains, and apex ambush predators.',
+          summary: 'Fast visual-motor performance characteristic of well-rested reflexes, low-latency displays, and high focus. Mapped to high-subsonic jetliners, magnetic levitation trains, hypercars, and fast predators.',
+          physics: 'High-subsonic jets cruise around Mach 0.80–0.94 (~980–1,150 km/h), while top maglev test runs and hypercars reach 400–603 km/h.',
           animals: [
             { name: 'Cessna Citation X+ (Mach 0.935)', emoji: '✈️', kind: 'Phenomenon' },
             { name: 'Gulfstream G700 Cruise (Mach 0.90)', emoji: '🛩️', kind: 'Phenomenon' },
@@ -501,10 +552,12 @@
         {
           id: 'average',
           label: 'Average',
+          shortLabel: 'Average',
           rangeLabel: '200–269 ms',
-          regime: 'Subsonic Prop, Rail & Highway Regime (60–300 km/h)',
+          regime: 'Subsonic Prop, Rail & Highway Regime (60–310 km/h)',
           meaning: 'Aligned with the standard human visual-to-motor benchmark of roughly 215–250 ms.',
-          summary: 'The central peak of the human reaction bell curve (μ ≈ 235 ms). Matches everyday highway cruising, turboprop regional aircraft, high-speed rail lines, and agile mammals.',
+          summary: 'Sits right around the human visual reaction distribution center (μ ≈ 235 ms). Covers everyday highway speeds, regional turboprop planes, intercity rail, sports projectiles, and medium-to-fast mammals.',
+          physics: 'Simple visual reaction times in healthy adults commonly cluster around 200–260 ms depending on stimulus contrast, luminance, and peripheral hardware.',
           animals: [
             { name: 'Turboprop Regional Airliner (550 km/h)', emoji: '🛩️', kind: 'Phenomenon' },
             { name: 'Autobahn Unrestricted Cruising (250 km/h)', emoji: '🚘', kind: 'Phenomenon' },
@@ -512,7 +565,7 @@
             { name: 'Eurostar Channel Tunnel Transit (300 km/h)', emoji: '🚆', kind: 'Phenomenon' },
             { name: 'Cessna 172 Skyhawk Cruise (226 km/h)', emoji: '🛩️', kind: 'Phenomenon' },
             { name: 'Bell 407 Helicopter Cruise (246 km/h)', emoji: '🚁', kind: 'Phenomenon' },
-            { name: 'WRC Gravel Rally Stage (190 km/h)', emoji: ' rally', kind: 'Phenomenon' },
+            { name: 'WRC Gravel Rally Stage (190 km/h)', emoji: '🏎️', kind: 'Phenomenon' },
             { name: 'NASCAR Drafting Pack (310 km/h)', emoji: '🏁', kind: 'Phenomenon' },
             { name: 'Porsche 911 GT3 RS Track Lap', emoji: '🏎️', kind: 'Phenomenon' },
             { name: 'Interstate Highway Cruise (120 km/h)', emoji: '🛣️', kind: 'Phenomenon' },
@@ -571,10 +624,12 @@
         {
           id: 'below-average',
           label: 'Below Average',
+          shortLabel: 'Below Avg',
           rangeLabel: '270–379 ms',
-          regime: 'Urban Transit, Maritime & Endurance Pace (5–60 km/h)',
+          regime: 'Urban Transit, Maritime & Human Sprint Regime (5–90 km/h)',
           meaning: 'Slightly sluggish response—often caused by fatigue, display latency, or split focus.',
-          summary: 'Common when distracted, tired, or playing on a 60 Hz display with wireless peripherals. Equivalent to city traffic, commuter ferries, marathon runners, and heavy land mammals.',
+          summary: 'Reflects slower-than-average reaction times caused by mental fatigue, divided attention, Bluetooth/input lag, or 60 Hz frame pacing. Paired with city vehicles, cargo vessels, human sprinting, and large mammals.',
+          physics: 'A 60 Hz monitor refreshes every 16.7 ms (~60 fps), whereas a 240 Hz display refreshes every 4.17 ms; adding display and input pipeline latency shifts scores upward.',
           animals: [
             { name: 'Urban Residential Traffic (50 km/h)', emoji: '🚗', kind: 'Phenomenon' },
             { name: 'City Tram & Light Rail (45 km/h)', emoji: '🚋', kind: 'Phenomenon' },
@@ -637,10 +692,12 @@
         {
           id: 'snail',
           label: 'Snail',
+          shortLabel: 'Slug',
           rangeLabel: '≥380 ms',
-          regime: 'Geological, Botanical & Micro-Creep Regime (< 5 km/h)',
+          regime: 'Geological, Botanical & Ultra-Slow Creep Regime (< 25 km/h)',
           meaning: 'Unhurried scenic pace. Taking plenty of time to appreciate the color transition.',
-          summary: 'Far slower than standard human reaction latency—usually indicating a missed cue, multitasking, or relaxed testing. Comparable to planetary rovers, glaciers, plant growth, and tectonic plates.',
+          summary: 'Significantly delayed response—often because you looked away, hesitated, or tested casually. Matched with slow rovers, glaciers, tectonic drift, high-viscosity fluid experiments, and slow-moving organisms.',
+          physics: 'Tectonic plates move at roughly 1–10 cm per year, while ultra-viscous pitch takes years per drop—a playful contrast to a delayed click.',
           animals: [
             { name: 'Slow-Steaming Cargo Vessel (22 km/h)', emoji: '🚢', kind: 'Phenomenon' },
             { name: 'Mars Perseverance Rover (0.15 km/h)', emoji: '🤖', kind: 'Phenomenon' },
@@ -741,7 +798,8 @@
       let validScores = [];
       let attemptHistory = [];
       let selectedAttemptNum = null;
-      let lastAnimalName = '';
+      let selectedRangeId = null;
+      let lastMatchName = '';
       let lastEasterTitle = '';
       let falseStartStreak = 0;
 
@@ -754,7 +812,8 @@
         ready: document.getElementById('view-ready'),
         early: document.getElementById('view-early'),
         easter: document.getElementById('view-easter'),
-        result: document.getElementById('view-result')
+        result: document.getElementById('view-result'),
+        range: document.getElementById('view-range')
       };
 
       const easterEmojiEl = document.getElementById('easter-emoji');
@@ -762,12 +821,24 @@
       const easterDescEl = document.getElementById('easter-desc');
 
       const resultBadgeEl = document.getElementById('result-badge');
+      const resultKindPillEl = document.getElementById('result-kind-pill');
       const resultJitterPillEl = document.getElementById('result-jitter-pill');
       const resultTimeEl = document.getElementById('result-time');
       const resultDeltaSubEl = document.getElementById('result-delta-sub');
       const resultAnimalEmojiEl = document.getElementById('result-animal-emoji');
+      const resultMatchLabelEl = document.getElementById('result-match-label');
       const resultAnimalNameEl = document.getElementById('result-animal-name');
       const resultMeaningEl = document.getElementById('result-meaning');
+
+      const rangeBadgeEl = document.getElementById('range-badge');
+      const rangeMsPillEl = document.getElementById('range-ms-pill');
+      const rangeCountPillEl = document.getElementById('range-count-pill');
+      const rangeTitleEl = document.getElementById('range-title');
+      const rangeRegimeEl = document.getElementById('range-regime');
+      const rangeSummaryEl = document.getElementById('range-summary');
+      const rangePhysicsEl = document.getElementById('range-physics');
+      const rangeItemsListEl = document.getElementById('range-items-list');
+      const rangeButtons = Array.from(document.querySelectorAll('.range-btn'));
 
       const statBestEl = document.getElementById('stat-best');
       const statAvgEl = document.getElementById('stat-avg');
@@ -934,17 +1005,17 @@
         }
       }
 
-      function pickRandomAnimalForTier(tier) {
+      function pickRandomMatchForTier(tier) {
         const pool = tier.animals;
         if (pool.length === 1) {
           return pool[0];
         }
         let candidate = pool[Math.floor(Math.random() * pool.length)];
-        if (candidate.name === lastAnimalName) {
-          const others = pool.filter((a) => a.name !== lastAnimalName);
+        if (candidate.name === lastMatchName) {
+          const others = pool.filter((a) => a.name !== lastMatchName);
           candidate = others[Math.floor(Math.random() * others.length)];
         }
-        lastAnimalName = candidate.name;
+        lastMatchName = candidate.name;
         return candidate;
       }
 
@@ -969,15 +1040,29 @@
         }
       }
 
+      function syncRangeButtons() {
+        rangeButtons.forEach((btn) => {
+          const isActive = state === 'range' && btn.getAttribute('data-tier') === selectedRangeId;
+          if (isActive) {
+            btn.classList.add('range-btn-active');
+          } else {
+            btn.classList.remove('range-btn-active');
+          }
+        });
+      }
+
       function setState(newState) {
         state = newState;
+        if (newState !== 'range') {
+          selectedRangeId = null;
+        }
         stageEl.setAttribute('data-state', newState);
         if (newState === 'waiting' || newState === 'ready') {
           cancelBtnEl.classList.remove('hidden');
         } else {
           cancelBtnEl.classList.add('hidden');
         }
-        if (newState === 'result') {
+        if (newState === 'result' || newState === 'range') {
           closeResultBtnEl.classList.remove('hidden');
         } else {
           closeResultBtnEl.classList.add('hidden');
@@ -991,6 +1076,7 @@
             views[key].classList.remove('flex');
           }
         });
+        syncRangeButtons();
       }
 
       function getTier(ms) {
@@ -1000,6 +1086,50 @@
           }
         }
         return TIERS[TIERS.length - 1];
+      }
+
+      function getTierById(id) {
+        for (let i = 0; i < TIERS.length; i++) {
+          if (TIERS[i].id === id) {
+            return TIERS[i];
+          }
+        }
+        return TIERS[2];
+      }
+
+      function openRangeBreakdown(tierId) {
+        cancelPendingTimers();
+        startTime = 0;
+        selectedAttemptNum = null;
+        selectedRangeId = tierId;
+
+        const tier = getTierById(tierId);
+        const animalCount = tier.animals.filter((item) => item.kind === 'Animal').length;
+        const phenomenonCount = tier.animals.filter((item) => item.kind === 'Phenomenon').length;
+
+        rangeBadgeEl.textContent = tier.label;
+        rangeMsPillEl.textContent = tier.rangeLabel;
+        rangeCountPillEl.textContent = animalCount + ' animals • ' + phenomenonCount + ' speed';
+        rangeTitleEl.textContent = tier.label + ' (' + tier.shortLabel + ')';
+        rangeRegimeEl.textContent = tier.regime;
+        rangeSummaryEl.textContent = tier.summary;
+        rangePhysicsEl.textContent = tier.physics;
+
+        rangeItemsListEl.innerHTML = '';
+        tier.animals.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl surface-subtle text-xs';
+          row.innerHTML =
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="text-base leading-none flex-shrink-0">' + item.emoji + '</span>' +
+              '<span class="font-medium truncate">' + item.name + '</span>' +
+            '</div>' +
+            '<span class="px-1.5 py-0.5 rounded surface-card text-[10px] font-mono-geist flex-shrink-0" style="color: var(--text-secondary)">' + item.kind + '</span>';
+          rangeItemsListEl.appendChild(row);
+        });
+
+        setState('range');
+        renderAttemptLog();
       }
 
       function computeJitterStats(exactMs) {
@@ -1054,7 +1184,10 @@
         selectedAttemptNum = entry.num;
         setState('result');
 
+        const kind = entry.animal.kind || 'Animal';
         resultBadgeEl.textContent = entry.tier.label;
+        resultKindPillEl.textContent = kind;
+        resultMatchLabelEl.textContent = kind === 'Phenomenon' ? 'Matched Speed' : 'Matched Animal';
         resultTimeEl.textContent = entry.displayMs + ' ms';
         resultAnimalEmojiEl.textContent = entry.animal.emoji;
         resultAnimalNameEl.textContent = entry.animal.name;
@@ -1087,13 +1220,13 @@
               : 'text-rose-500';
 
           item.innerHTML =
-            '<div class="flex items-center gap-2">' +
-              '<span class="font-mono-geist w-6" style="color: var(--text-secondary)">#' + entry.num + '</span>' +
-              '<span class="text-base leading-none">' + entry.animal.emoji + '</span>' +
-              '<span class="font-mono-geist font-semibold">' + entry.displayMs + ' ms</span>' +
-              '<span class="px-1.5 py-0.5 rounded surface-card text-[10px] font-mono-geist" style="color: var(--text-secondary)">' + entry.inputType + '</span>' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="font-mono-geist w-6 flex-shrink-0" style="color: var(--text-secondary)">#' + entry.num + '</span>' +
+              '<span class="text-base leading-none flex-shrink-0">' + entry.animal.emoji + '</span>' +
+              '<span class="font-mono-geist font-semibold flex-shrink-0">' + entry.displayMs + ' ms</span>' +
+              '<span class="px-1.5 py-0.5 rounded surface-card text-[10px] font-mono-geist flex-shrink-0" style="color: var(--text-secondary)">' + entry.inputType + '</span>' +
             '</div>' +
-            '<div class="flex items-center gap-2 font-mono-geist">' +
+            '<div class="flex items-center gap-2 font-mono-geist flex-shrink-0">' +
               '<span class="' + jitterColor + '">' + formatSignedMs(entry.deltaFromMean) + '</span>' +
             '</div>';
 
@@ -1120,7 +1253,7 @@
       }
 
       function closeResultPreview() {
-        if (state !== 'result') {
+        if (state !== 'result' && state !== 'range') {
           return;
         }
         cancelPendingTimers();
@@ -1171,7 +1304,7 @@
       function handleTrigger(inputType) {
         const now = performance.now();
 
-        if (state === 'idle' || state === 'result' || state === 'early' || state === 'easter') {
+        if (state === 'idle' || state === 'result' || state === 'early' || state === 'easter' || state === 'range') {
           startWaiting();
           return;
         }
@@ -1193,7 +1326,7 @@
           falseStartStreak = 0;
 
           const tier = getTier(exactMs);
-          const animal = pickRandomAnimalForTier(tier);
+          const animal = pickRandomMatchForTier(tier);
           const jitterInfo = computeJitterStats(exactMs);
 
           let jitterPillText = '';
@@ -1228,6 +1361,17 @@
         }
       }
 
+      rangeButtons.forEach((btn) => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const tierId = btn.getAttribute('data-tier');
+          if (tierId) {
+            openRangeBreakdown(tierId);
+          }
+        });
+      });
+
       cancelBtnEl.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -1247,7 +1391,7 @@
         validScores = [];
         attemptHistory = [];
         selectedAttemptNum = null;
-        lastAnimalName = '';
+        lastMatchName = '';
         falseStartStreak = 0;
         statBestEl.textContent = '-- ms';
         statAvgEl.textContent = '-- ms';
@@ -1263,6 +1407,9 @@
         if (e.pointerType === 'mouse' && e.button !== 0) {
           return;
         }
+        if (state === 'range' && e.target.closest('#range-items-list')) {
+          return;
+        }
         e.preventDefault();
         handleTrigger('Click');
       });
@@ -1272,6 +1419,9 @@
           if (state === 'waiting' || state === 'ready') {
             e.preventDefault();
             cancelActiveTest();
+          } else if (state === 'result' || state === 'range') {
+            e.preventDefault();
+            closeResultPreview();
           }
           return;
         }
