@@ -354,7 +354,7 @@
         </div>
 
         <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-mono-geist" style="color: var(--text-secondary)">
-          <button id="range-btn-cheater" data-tier="cheater" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
+          <button id="range-btn-hyper" data-tier="hyper" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-rose-500">Hyper</div>
             <div>&lt;120</div>
           </button>
@@ -370,7 +370,7 @@
             <div class="font-semibold text-amber-500">Below Avg</div>
             <div>270-379</div>
           </button>
-          <button id="range-btn-snail" data-tier="snail" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
+          <button id="range-btn-slug" data-tier="slug" type="button" class="range-btn rounded-lg py-1.5 px-1 surface-subtle cursor-pointer">
             <div class="font-semibold text-purple-500">Slug</div>
             <div>≥380</div>
           </button>
@@ -400,9 +400,8 @@
     (function () {
       const TIERS = [
         {
-          id: 'cheater',
-          label: 'Cheater',
-          shortLabel: 'Hyper',
+          id: 'hyper',
+          label: 'Hyper',
           rangeLabel: '<120 ms',
           regime: 'Hypersonic, Orbital & Supersonic Regime (> Mach 1)',
           meaning: 'Sub-120ms exceeds normal human visual-motor conduction limits. Likely a pre-fire prediction.',
@@ -476,7 +475,6 @@
         {
           id: 'above-average',
           label: 'Above Average',
-          shortLabel: 'Above Avg',
           rangeLabel: '120–199 ms',
           regime: 'High-Subsonic Jet, Maglev & Motorsport Regime (Mach 0.3–0.94)',
           meaning: 'Sharp fast-twitch visual response well ahead of the general population.',
@@ -552,7 +550,6 @@
         {
           id: 'average',
           label: 'Average',
-          shortLabel: 'Average',
           rangeLabel: '200–269 ms',
           regime: 'Subsonic Prop, Rail & Highway Regime (60–310 km/h)',
           meaning: 'Aligned with the standard human visual-to-motor benchmark of roughly 215–250 ms.',
@@ -624,7 +621,6 @@
         {
           id: 'below-average',
           label: 'Below Average',
-          shortLabel: 'Below Avg',
           rangeLabel: '270–379 ms',
           regime: 'Urban Transit, Maritime & Human Sprint Regime (5–90 km/h)',
           meaning: 'Slightly sluggish response—often caused by fatigue, display latency, or split focus.',
@@ -690,9 +686,8 @@
           ]
         },
         {
-          id: 'snail',
-          label: 'Snail',
-          shortLabel: 'Slug',
+          id: 'slug',
+          label: 'Slug',
           rangeLabel: '≥380 ms',
           regime: 'Geological, Botanical & Ultra-Slow Creep Regime (< 25 km/h)',
           meaning: 'Unhurried scenic pace. Taking plenty of time to appreciate the color transition.',
@@ -1110,7 +1105,7 @@
         rangeBadgeEl.textContent = tier.label;
         rangeMsPillEl.textContent = tier.rangeLabel;
         rangeCountPillEl.textContent = animalCount + ' animals • ' + phenomenonCount + ' speed';
-        rangeTitleEl.textContent = tier.label + ' (' + tier.shortLabel + ')';
+        rangeTitleEl.textContent = tier.label;
         rangeRegimeEl.textContent = tier.regime;
         rangeSummaryEl.textContent = tier.summary;
         rangePhysicsEl.textContent = tier.physics;
