@@ -119,6 +119,19 @@
       color: var(--badge-fg);
       border: 1px solid var(--border-subtle);
     }
+
+    .history-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .history-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .history-item-active {
+      border-color: var(--curve-stroke);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-8" id="app-body">
@@ -160,7 +173,18 @@
 
   <main class="w-full max-w-[1160px] mx-auto my-auto py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
     <div id="stage" data-state="idle" class="stage lg:col-span-8 min-h-[420px] sm:min-h-[520px] rounded-3xl flex flex-col items-center justify-center p-8 sm:p-14 text-center relative overflow-hidden">
-      
+
+      <button id="cancel-btn" type="button" class="hidden absolute top-5 right-5 z-10 px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/25 text-white border border-white/25 cursor-pointer">
+        Cancel
+      </button>
+
+      <button id="close-result-btn" type="button" aria-label="Close result preview" class="hidden absolute top-5 right-5 z-10 surface-subtle px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer flex items-center gap-1.5" style="color: var(--text-secondary)">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <span>Close</span>
+      </button>
+
       <div id="view-idle" class="flex flex-col items-center max-w-md space-y-5">
         <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-1 surface-subtle">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -169,7 +193,7 @@
         </div>
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Reaction Time Test</h1>
         <p class="text-base sm:text-lg leading-relaxed" style="color: var(--text-secondary)">
-          When the stage turns green, click or press Space anywhere.
+          When the stage turns green, Click or press Space.
         </p>
         <div class="pt-3 flex items-center gap-2 text-sm font-medium" style="color: var(--text-secondary)">
           <span>Click stage or press</span>
@@ -313,10 +337,10 @@
 
       <div class="surface-card rounded-3xl p-5 flex-1 flex flex-col min-h-[220px]">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">Attempt History &amp; Jitter</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">History</h2>
           <span class="text-xs font-mono-geist" style="color: var(--text-secondary)">Δ vs Mean</span>
         </div>
-        <div id="attempt-log" class="flex-1 flex flex-col gap-2 overflow-y-auto max-h-[260px] pr-1">
+        <div id="attempt-log" class="history-scroll flex-1 flex flex-col gap-2 overflow-y-auto max-h-[260px]">
           <div id="attempt-empty" class="my-auto text-center py-6 text-xs" style="color: var(--text-secondary)">
             Complete an attempt to plot your score on the distribution curve and inspect jitter.
           </div>
@@ -344,7 +368,43 @@
             { name: 'Star-nosed Mole', emoji: '🐾' },
             { name: 'Cheetah', emoji: '🐆' },
             { name: 'Dragonfly', emoji: '🦟' },
-            { name: 'Housefly', emoji: '🪰' }
+            { name: 'Housefly', emoji: '🪰' },
+            { name: 'Condylura Mole', emoji: '🦡' },
+            { name: 'Trap-jaw Ant', emoji: '🐜' },
+            { name: 'Archerfish', emoji: '🐟' },
+            { name: 'Hummingbird', emoji: '🐦' },
+            { name: 'Sailfish', emoji: '🐠' },
+            { name: 'Black Marlin', emoji: '🐟' },
+            { name: 'Golden Eagle', emoji: '🦅' },
+            { name: 'Gyrfalcon', emoji: '🦅' },
+            { name: 'Tiger Beetle', emoji: '🪲' },
+            { name: 'Horsefly', emoji: '🪰' },
+            { name: 'Pistol Shrimp', emoji: '🦐' },
+            { name: 'Pronghorn', emoji: '🦌' },
+            { name: 'Springbok', emoji: '🦌' },
+            { name: 'Kestrel', emoji: '🦅' },
+            { name: 'Swift', emoji: '🕊️' },
+            { name: 'Frigatebird', emoji: '🦅' },
+            { name: 'Shortfin Mako', emoji: '🦈' },
+            { name: 'Wahoo', emoji: '🐟' },
+            { name: 'Robber Fly', emoji: '🪰' },
+            { name: 'Jumping Spider', emoji: '🕷️' },
+            { name: 'Praying Mantis', emoji: '🦗' },
+            { name: 'Chameleon Tongue', emoji: '🦎' },
+            { name: 'Electric Eel', emoji: '🐍' },
+            { name: 'Swordfish', emoji: '🗡️' },
+            { name: 'Peregrine Tiercel', emoji: '🦅' },
+            { name: 'Merlin Falcon', emoji: '🦅' },
+            { name: 'Hobby Falcon', emoji: '🦅' },
+            { name: 'Spur-winged Goose', emoji: '🦢' },
+            { name: 'Red-breasted Merganser', emoji: '🦆' },
+            { name: 'Canvasback Duck', emoji: '🦆' },
+            { name: 'White-throated Needletail', emoji: '🕊️' },
+            { name: 'Mexican Free-tailed Bat', emoji: '🦇' },
+            { name: 'Brazilian Free-tailed Bat', emoji: '🦇' },
+            { name: 'Quarter Horse', emoji: '🐎' },
+            { name: 'Blue Wildebeest', emoji: '🐃' },
+            { name: 'Thomson’s Gazelle', emoji: '🦌' }
           ]
         },
         {
@@ -358,7 +418,43 @@
             { name: 'Kingfisher', emoji: '🐦' },
             { name: 'Fox', emoji: '🦊' },
             { name: 'Gazelle', emoji: '🦌' },
-            { name: 'Viper', emoji: '🐍' }
+            { name: 'Viper', emoji: '🐍' },
+            { name: 'Lynx', emoji: '🐈‍⬛' },
+            { name: 'Ocelot', emoji: '🐆' },
+            { name: 'Serval', emoji: '🐆' },
+            { name: 'Caracal', emoji: '🐈' },
+            { name: 'Jaguar', emoji: '🐆' },
+            { name: 'Leopard', emoji: '🐆' },
+            { name: 'Snow Leopard', emoji: '🐆' },
+            { name: 'Puma', emoji: '🦁' },
+            { name: 'Barn Owl', emoji: '🦉' },
+            { name: 'Great Horned Owl', emoji: '🦉' },
+            { name: 'Osprey', emoji: '🦅' },
+            { name: 'Red-tailed Hawk', emoji: '🦅' },
+            { name: 'Sparrowhawk', emoji: '🦅' },
+            { name: 'Roadrunner', emoji: '🐦' },
+            { name: 'Weasel', emoji: '🦦' },
+            { name: 'Stoat', emoji: '🦦' },
+            { name: 'Ferret', emoji: '🦦' },
+            { name: 'Mink', emoji: '🦦' },
+            { name: 'Hare', emoji: '🐇' },
+            { name: 'Jackrabbit', emoji: '🐇' },
+            { name: 'Impala', emoji: '🦌' },
+            { name: 'Blackbuck', emoji: '🦌' },
+            { name: 'Kangaroo', emoji: '🦘' },
+            { name: 'Wallaby', emoji: '🦘' },
+            { name: 'Border Collie', emoji: '🐕' },
+            { name: 'Greyhound', emoji: '🐕' },
+            { name: 'Whippet', emoji: '🐕' },
+            { name: 'Saluki', emoji: '🐕' },
+            { name: 'Vizsla', emoji: '🐕' },
+            { name: 'Cobra', emoji: '🐍' },
+            { name: 'Black Mamba', emoji: '🐍' },
+            { name: 'Rattlesnake', emoji: '🐍' },
+            { name: 'Gecko', emoji: '🦎' },
+            { name: 'Basilisk Lizard', emoji: '🦎' },
+            { name: 'Barracuda', emoji: '🐟' },
+            { name: 'Tuna', emoji: '🐟' }
           ]
         },
         {
@@ -372,7 +468,43 @@
             { name: 'Dolphin', emoji: '🐬' },
             { name: 'Rabbit', emoji: '🐇' },
             { name: 'Horse', emoji: '🐎' },
-            { name: 'Crow', emoji: '🐦‍⬛' }
+            { name: 'Crow', emoji: '🐦‍⬛' },
+            { name: 'Raven', emoji: '🐦‍⬛' },
+            { name: 'Magpie', emoji: '🐦' },
+            { name: 'Blue Jay', emoji: '🐦' },
+            { name: 'Golden Retriever', emoji: '🦮' },
+            { name: 'Husky', emoji: '🐕' },
+            { name: 'Coyote', emoji: '🐺' },
+            { name: 'Jackal', emoji: '🐺' },
+            { name: 'Dingo', emoji: '🐕' },
+            { name: 'Red Deer', emoji: '🦌' },
+            { name: 'Elk', emoji: '🦌' },
+            { name: 'Reindeer', emoji: '🦌' },
+            { name: 'Zebra', emoji: '🦓' },
+            { name: 'Giraffe', emoji: '🦒' },
+            { name: 'Ostrich', emoji: '🦤' },
+            { name: 'Emu', emoji: '🦤' },
+            { name: 'Squirrel', emoji: '🐿️' },
+            { name: 'Chipmunk', emoji: '🐿️' },
+            { name: 'Raccoon', emoji: '🦝' },
+            { name: 'Red Panda', emoji: '🦊' },
+            { name: 'River Otter', emoji: '🦦' },
+            { name: 'Sea Lion', emoji: '🦭' },
+            { name: 'Harbor Seal', emoji: '🦭' },
+            { name: 'Chimpanzee', emoji: '🐒' },
+            { name: 'Macaque', emoji: '🐒' },
+            { name: 'Baboon', emoji: '🐒' },
+            { name: 'Gibbon', emoji: '🐒' },
+            { name: 'Goat', emoji: '🐐' },
+            { name: 'Ibex', emoji: '🐐' },
+            { name: 'Bighorn Sheep', emoji: '🐏' },
+            { name: 'Llama', emoji: '🦙' },
+            { name: 'Alpaca', emoji: '🦙' },
+            { name: 'Camel', emoji: '🐪' },
+            { name: 'Wild Boar', emoji: '🐗' },
+            { name: 'Salmon', emoji: '🐟' },
+            { name: 'Trout', emoji: '🐟' },
+            { name: 'Mallard Duck', emoji: '🦆' }
           ]
         },
         {
@@ -386,7 +518,43 @@
             { name: 'Hedgehog', emoji: '🦔' },
             { name: 'Manatee', emoji: '🦭' },
             { name: 'Hippo', emoji: '🦛' },
-            { name: 'Walrus', emoji: '🦭' }
+            { name: 'Walrus', emoji: '🦭' },
+            { name: 'Wombat', emoji: '🐻' },
+            { name: 'Badger', emoji: '🦡' },
+            { name: 'Skunk', emoji: '🦨' },
+            { name: 'Opossum', emoji: '🐀' },
+            { name: 'Porcupine', emoji: '🦔' },
+            { name: 'Armadillo', emoji: '🦔' },
+            { name: 'Anteater', emoji: '🐜' },
+            { name: 'Tapir', emoji: '🐖' },
+            { name: 'Capybara', emoji: '🦫' },
+            { name: 'Beaver', emoji: '🦫' },
+            { name: 'Guinea Pig', emoji: '🐹' },
+            { name: 'Hamster', emoji: '🐹' },
+            { name: 'Groundhog', emoji: '🦫' },
+            { name: 'Grizzly Bear', emoji: '🐻' },
+            { name: 'Polar Bear', emoji: '🐻‍❄️' },
+            { name: 'Bison', emoji: '🦬' },
+            { name: 'Water Buffalo', emoji: '🐃' },
+            { name: 'Yak', emoji: '🐂' },
+            { name: 'Highland Cow', emoji: '🐄' },
+            { name: 'Pig', emoji: '🐖' },
+            { name: 'Sheep', emoji: '🐑' },
+            { name: 'Donkey', emoji: '🫏' },
+            { name: 'Moose', emoji: '🫎' },
+            { name: 'Rhino', emoji: '🦏' },
+            { name: 'Elephant', emoji: '🐘' },
+            { name: 'Orangutan', emoji: '🦧' },
+            { name: 'Gorilla', emoji: '🦍' },
+            { name: 'Penguin', emoji: '🐧' },
+            { name: 'Puffin', emoji: '🐧' },
+            { name: 'Flamingo', emoji: '🦩' },
+            { name: 'Pelican', emoji: '🦢' },
+            { name: 'Swan', emoji: '🦢' },
+            { name: 'Turkey', emoji: '🦃' },
+            { name: 'Chicken', emoji: '🐔' },
+            { name: 'Pug', emoji: '🐶' },
+            { name: 'Bulldog', emoji: '🐶' }
           ]
         },
         {
@@ -400,7 +568,43 @@
             { name: 'Giant Tortoise', emoji: '🐢' },
             { name: 'Banana Slug', emoji: '🐛' },
             { name: 'Starfish', emoji: '⭐' },
-            { name: 'Sea Cucumber', emoji: '🥒' }
+            { name: 'Sea Cucumber', emoji: '🥒' },
+            { name: 'Two-toed Sloth', emoji: '🦥' },
+            { name: 'Galapagos Tortoise', emoji: '🐢' },
+            { name: 'Box Turtle', emoji: '🐢' },
+            { name: 'Sea Turtle', emoji: '🐢' },
+            { name: 'Roman Snail', emoji: '🐌' },
+            { name: 'Giant African Snail', emoji: '🐌' },
+            { name: 'Sea Slug', emoji: '🐌' },
+            { name: 'Nudibranch', emoji: '🐚' },
+            { name: 'Conch', emoji: '🐚' },
+            { name: 'Nautilus', emoji: '🐚' },
+            { name: 'Clam', emoji: '🦪' },
+            { name: 'Oyster', emoji: '🦪' },
+            { name: 'Mussel', emoji: '🦪' },
+            { name: 'Scallop', emoji: '🐚' },
+            { name: 'Barnacle', emoji: '🪨' },
+            { name: 'Sea Urchin', emoji: '🦔' },
+            { name: 'Sand Dollar', emoji: '🪙' },
+            { name: 'Sea Anemone', emoji: '🪸' },
+            { name: 'Brain Coral', emoji: '🪸' },
+            { name: 'Sea Sponge', emoji: '🧽' },
+            { name: 'Jellyfish', emoji: '🪼' },
+            { name: 'Moon Jelly', emoji: '🪼' },
+            { name: 'Seahorse', emoji: '🐴' },
+            { name: 'Leafy Seadragon', emoji: '🐉' },
+            { name: 'Dugong', emoji: '🦭' },
+            { name: 'Slow Loris', emoji: '🦥' },
+            { name: 'Potto', emoji: '🦥' },
+            { name: 'Gila Monster', emoji: '🦎' },
+            { name: 'Tuatara', emoji: '🦎' },
+            { name: 'Caterpillar', emoji: '🐛' },
+            { name: 'Inchworm', emoji: '🐛' },
+            { name: 'Earthworm', emoji: '🪱' },
+            { name: 'Millipede', emoji: '🐛' },
+            { name: 'Pill Bug', emoji: '🪲' },
+            { name: 'Tardigrade', emoji: '🔬' },
+            { name: 'Greenland Shark', emoji: '🦈' }
           ]
         }
       ];
@@ -447,11 +651,14 @@
       let spaceDown = false;
       let validScores = [];
       let attemptHistory = [];
+      let selectedAttemptNum = null;
       let lastAnimalName = '';
       let lastEasterTitle = '';
       let falseStartStreak = 0;
 
       const stageEl = document.getElementById('stage');
+      const cancelBtnEl = document.getElementById('cancel-btn');
+      const closeResultBtnEl = document.getElementById('close-result-btn');
       const views = {
         idle: document.getElementById('view-idle'),
         waiting: document.getElementById('view-waiting'),
@@ -594,6 +801,13 @@
         });
       }
 
+      function getCurrentSessionMean() {
+        if (validScores.length === 0) {
+          return null;
+        }
+        return validScores.reduce((acc, v) => acc + v, 0) / validScores.length;
+      }
+
       function updateDistributionMarkers(currentMs, meanMs) {
         if (typeof currentMs === 'number') {
           const cx = msToX(currentMs);
@@ -669,6 +883,16 @@
       function setState(newState) {
         state = newState;
         stageEl.setAttribute('data-state', newState);
+        if (newState === 'waiting' || newState === 'ready') {
+          cancelBtnEl.classList.remove('hidden');
+        } else {
+          cancelBtnEl.classList.add('hidden');
+        }
+        if (newState === 'result') {
+          closeResultBtnEl.classList.remove('hidden');
+        } else {
+          closeResultBtnEl.classList.add('hidden');
+        }
         Object.keys(views).forEach((key) => {
           if (key === newState) {
             views[key].classList.remove('hidden');
@@ -701,7 +925,7 @@
 
         if (isValid) {
           validScores.push(exactMs);
-          const mean = validScores.reduce((acc, v) => acc + v, 0) / validScores.length;
+          const mean = getCurrentSessionMean();
           currentMean = mean;
           deltaFromMean = exactMs - mean;
 
@@ -716,8 +940,8 @@
           statCountEl.textContent = String(validScores.length);
         } else {
           statLastEl.textContent = Math.round(exactMs) + ' ms';
-          if (validScores.length > 0) {
-            const mean = validScores.reduce((acc, v) => acc + v, 0) / validScores.length;
+          const mean = getCurrentSessionMean();
+          if (mean !== null) {
             currentMean = mean;
             deltaFromMean = exactMs - mean;
           }
@@ -737,6 +961,22 @@
         return sign + rounded + ' ms';
       }
 
+      function displayResultEntry(entry, meanMs) {
+        selectedAttemptNum = entry.num;
+        setState('result');
+
+        resultBadgeEl.textContent = entry.tier.label;
+        resultTimeEl.textContent = entry.displayMs + ' ms';
+        resultAnimalEmojiEl.textContent = entry.animal.emoji;
+        resultAnimalNameEl.textContent = entry.animal.name;
+        resultMeaningEl.textContent = entry.tier.meaning;
+        resultJitterPillEl.textContent = entry.jitterPillText;
+        resultDeltaSubEl.textContent = entry.deltaSubText;
+
+        updateDistributionMarkers(entry.exactMs, meanMs);
+        renderAttemptLog();
+      }
+
       function renderAttemptLog() {
         if (attemptHistory.length === 0) {
           attemptLogEl.innerHTML = '';
@@ -746,8 +986,10 @@
 
         attemptLogEl.innerHTML = '';
         attemptHistory.forEach((entry) => {
-          const item = document.createElement('div');
-          item.className = 'flex items-center justify-between px-3 py-2 rounded-xl surface-subtle text-xs';
+          const item = document.createElement('button');
+          item.type = 'button';
+          const isSelected = selectedAttemptNum === entry.num && state === 'result';
+          item.className = 'w-full flex items-center justify-between px-3 py-2 rounded-xl surface-subtle text-xs cursor-pointer text-left' + (isSelected ? ' history-item-active' : '');
           const absJitter = Math.abs(entry.deltaFromMean);
           const jitterColor = absJitter <= 15
             ? 'text-emerald-500'
@@ -765,14 +1007,46 @@
             '<div class="flex items-center gap-2 font-mono-geist">' +
               '<span class="' + jitterColor + '">' + formatSignedMs(entry.deltaFromMean) + '</span>' +
             '</div>';
+
+          item.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            cancelPendingTimers();
+            startTime = 0;
+            displayResultEntry(entry, getCurrentSessionMean());
+          });
+
           attemptLogEl.appendChild(item);
         });
+      }
+
+      function cancelActiveTest() {
+        if (state !== 'waiting' && state !== 'ready') {
+          return;
+        }
+        cancelPendingTimers();
+        startTime = 0;
+        selectedAttemptNum = null;
+        setState('idle');
+        renderAttemptLog();
+      }
+
+      function closeResultPreview() {
+        if (state !== 'result') {
+          return;
+        }
+        cancelPendingTimers();
+        startTime = 0;
+        selectedAttemptNum = null;
+        setState('idle');
+        renderAttemptLog();
       }
 
       function startWaiting() {
         cancelPendingTimers();
         startTime = 0;
+        selectedAttemptNum = null;
         setState('waiting');
+        renderAttemptLog();
         const delay = 1800 + Math.random() * 2700;
         timerId = setTimeout(() => {
           timerId = null;
@@ -787,6 +1061,7 @@
       function handleFalseStart() {
         cancelPendingTimers();
         startTime = 0;
+        selectedAttemptNum = null;
         falseStartStreak += 1;
 
         if (falseStartStreak >= 3) {
@@ -796,10 +1071,12 @@
           easterTitleEl.textContent = egg.title;
           easterDescEl.textContent = egg.desc;
           setState('easter');
+          renderAttemptLog();
           return;
         }
 
         setState('early');
+        renderAttemptLog();
       }
 
       function handleTrigger(inputType) {
@@ -826,44 +1103,53 @@
           startTime = 0;
           falseStartStreak = 0;
 
-          setState('result');
-
           const tier = getTier(exactMs);
           const animal = pickRandomAnimalForTier(tier);
           const jitterInfo = computeJitterStats(exactMs);
 
+          let jitterPillText = '';
+          let deltaSubText = '';
+
+          if (validScores.length <= 1 && jitterInfo.isValid) {
+            jitterPillText = 'Jitter: Baseline';
+            deltaSubText = 'First valid benchmark recorded';
+          } else {
+            jitterPillText = 'Jitter: ' + formatSignedMs(jitterInfo.deltaFromMean);
+            const prevPart = jitterInfo.deltaFromPrev !== null
+              ? 'Prev: ' + formatSignedMs(jitterInfo.deltaFromPrev) + '  •  '
+              : '';
+            deltaSubText = prevPart + 'Vs mean: ' + formatSignedMs(jitterInfo.deltaFromMean);
+          }
+
           const attemptNumber = attemptHistory.length + 1;
-          attemptHistory.unshift({
+          const newEntry = {
             num: attemptNumber,
             exactMs,
             displayMs,
             inputType,
             tier,
             animal,
-            deltaFromMean: jitterInfo.deltaFromMean
-          });
+            deltaFromMean: jitterInfo.deltaFromMean,
+            jitterPillText,
+            deltaSubText
+          };
 
-          resultBadgeEl.textContent = tier.label;
-          resultTimeEl.textContent = displayMs + ' ms';
-          resultAnimalEmojiEl.textContent = animal.emoji;
-          resultAnimalNameEl.textContent = animal.name;
-          resultMeaningEl.textContent = tier.meaning;
-
-          if (validScores.length <= 1 && jitterInfo.isValid) {
-            resultJitterPillEl.textContent = 'Jitter: Baseline';
-            resultDeltaSubEl.textContent = 'First valid benchmark recorded';
-          } else {
-            resultJitterPillEl.textContent = 'Jitter: ' + formatSignedMs(jitterInfo.deltaFromMean);
-            const prevPart = jitterInfo.deltaFromPrev !== null
-              ? 'Prev: ' + formatSignedMs(jitterInfo.deltaFromPrev) + '  •  '
-              : '';
-            resultDeltaSubEl.textContent = prevPart + 'Vs mean: ' + formatSignedMs(jitterInfo.deltaFromMean);
-          }
-
-          updateDistributionMarkers(exactMs, jitterInfo.currentMean);
-          renderAttemptLog();
+          attemptHistory.unshift(newEntry);
+          displayResultEntry(newEntry, jitterInfo.currentMean);
         }
       }
+
+      cancelBtnEl.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        cancelActiveTest();
+      });
+
+      closeResultBtnEl.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        closeResultPreview();
+      });
 
       resetBtnEl.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
@@ -871,6 +1157,7 @@
         startTime = 0;
         validScores = [];
         attemptHistory = [];
+        selectedAttemptNum = null;
         lastAnimalName = '';
         falseStartStreak = 0;
         statBestEl.textContent = '-- ms';
@@ -892,6 +1179,13 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        if (e.code === 'Escape' || e.key === 'Escape') {
+          if (state === 'waiting' || state === 'ready') {
+            e.preventDefault();
+            cancelActiveTest();
+          }
+          return;
+        }
         if (e.code === 'Space' || e.key === ' ') {
           e.preventDefault();
           if (e.repeat || spaceDown) {
